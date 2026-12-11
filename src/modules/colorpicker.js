@@ -25,8 +25,8 @@ layui.define(['i18n', 'component'], function (exports) {
       predefine: false, // 预定义颜色是否开启
       colors: [
         // 默认预定义颜色列表
-        '#16baaa',
-        '#16b777',
+        '#931c1c', //'#16baaa',
+        '#BB827F',
         '#1E9FFF',
         '#FF5722',
         '#FFB800',

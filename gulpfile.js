@@ -11,6 +11,9 @@ const del = require('del');
 const minimist = require('minimist');
 const pkg = require('./package.json');
 
+const postcss = require('gulp-postcss');
+const postcssImport = require('postcss-import');
+
 // 基础配置
 const config = {
   // 头部注释
@@ -57,7 +60,7 @@ const js = () => {
         ie: true
       })
     )
-    .pipe(concat('layui.js', { newLine: '' }))
+    .pipe(concat('layui.min.js', { newLine: '' }))
     .pipe(header(config.comment))
     .pipe(sourcemaps.write('.'))
     .pipe(gulp.dest(dest));
@@ -65,10 +68,12 @@ const js = () => {
 
 // css
 const css = () => {
-  let src = ['./src/css/**/{layui,*}.css'];
+  //let src = ['./src/css/**/{layui,*}.css'];
+  let src = ['./src/css/layui.css'];
   return gulp
     .src(src)
     .pipe(sourcemaps.init())
+    .pipe(postcss([postcssImport]))
     .pipe(
       cleanCSS({
         compatibility: 'ie8'

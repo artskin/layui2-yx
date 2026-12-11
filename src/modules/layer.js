@@ -256,9 +256,11 @@
     msg: function (content, options, end) {
       // 最常用提示层
       var type = typeof options === 'function',
-        rskin = ready.config.skin;
-      var skin =
-        (rskin ? rskin + ' ' + rskin + '-msg' : '') || 'layui-layer-msg';
+        // rskin = ready.config.skin;
+        skin = 'layui-layer-msg layui-layer-hui';
+
+      // var skin =
+      //   (rskin ? rskin + ' ' + rskin + '-msg' : '') || 'layui-layer-msg';
       var anim = doms.anim.length - 1;
       if (type) end = options;
       return layer.open(
@@ -273,7 +275,8 @@
             btn: false,
             resize: false,
             end: end,
-            removeFocus: false
+            removeFocus: false,
+            area: undefined
           },
           type && !ready.config.skin
             ? {
@@ -808,6 +811,12 @@
       }
     }
 
+    Object.keys(config).forEach(function (key) {
+      if (key.startsWith('data-')) {
+        that.layero.attr(key, config[key]);
+      }
+    });
+
     // 记录配置信息
     that.layero.data('config', config);
 
@@ -932,10 +941,8 @@
         // 上
         goal.autoLeft();
         goal.tipTop = goal.top - layArea[1] - 10;
-        tipsG
-          .removeClass('layui-layer-TipsB')
-          .addClass('layui-layer-TipsT')
-          .css('border-right-color', config.tips[1]);
+        tipsG.removeClass('layui-layer-TipsB').addClass('layui-layer-TipsT');
+        //.css('border-right-color', config.tips[1]);
       },
       function () {
         // 右
@@ -952,10 +959,7 @@
         // 下
         goal.autoLeft();
         goal.tipTop = goal.top + goal.height + 10;
-        tipsG
-          .removeClass('layui-layer-TipsT')
-          .addClass('layui-layer-TipsB')
-          .css('border-right-color', config.tips[1]);
+        tipsG.removeClass('layui-layer-TipsT').addClass('layui-layer-TipsB'); //.css('border-right-color', config.tips[1])
       },
       function () {
         // 左

@@ -65,6 +65,9 @@ layui.define(
         resize: function () {
           // 重置表格尺寸/结构
           that.resize.call(that);
+        },
+        loading: function (show) {
+          that.loading.call(that, show);
         }
       };
     };
@@ -880,7 +883,7 @@ layui.define(
         filter: {
           title: i18n.$t('table.tools.filter.title'),
           layEvent: 'LAYTABLE_COLS',
-          icon: 'layui-icon-cols',
+          icon: 'iconfont icon-filter',
           onClick: function (obj) {
             var options = obj.config;
             var openPanel = obj.openPanel;
@@ -898,7 +901,8 @@ layui.define(
                         '" data-parentkey="' +
                         (item.parentKey || '') +
                         '" lay-skin="primary" ' +
-                        (item.hide ? '' : 'checked') +
+                        (item.hide ? '' : 'checked ') +
+                        (!item.filter ? ' disabled' : '') +
                         ' title="' +
                         util.escape(
                           $(
@@ -1960,7 +1964,7 @@ layui.define(
             limit: options.limit,
             limits: options.limits || [10, 20, 30, 40, 50, 60, 70, 80, 90],
             groups: 3,
-            layout: ['prev', 'page', 'next', 'skip', 'count', 'limit'],
+            layout: ['count', 'prev', 'page', 'next', 'limit', 'skip'],
             prev: '<i class="layui-icon">&#xe603;</i>',
             next: '<i class="layui-icon">&#xe602;</i>',
             jump: function (obj, first) {
@@ -3286,7 +3290,7 @@ layui.define(
           othis.append(
             '<div class="' +
               ELEM_GRID_DOWN +
-              '"><i class="layui-icon layui-icon-down"></i></div>'
+              '"><i class="layui-icon layui-icon-more"></i></div>'
           );
         }
       };
